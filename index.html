@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 20th Birthday Sathana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Baked State Block for Standalone Exports & Initial Media/Poems -->
+  <script id="BAKED_STATE" type="application/json">
+  {
+    "heading": "Happy 20th birthday my dear best friend sathana",
+    "badge": "20 & Shining ✨",
+    "poem": "Your heart is pure and always true,\nAnd there’s so much kindness in all that you do. ❤️\nHappy Birthday Paithiyaaa ❤️",
+    "secretPassword": "1437",
+    "secretLetter": "My Everything ❤️\n\nHey babe, you mean the world to me,\nMy happiest place is where you can be.\n\nYour eyes are brighter than the stars above,\nEvery little thing reminds me of our love.\n\nYour smile can make my darkest day bright,\nYour voice makes everything feel right.\n\nYour little talks bring joy to my day,\nAnd all my worries just fade away.\n\nWe fell in love in our own special way,\nAnd I wish to love you more every day.\n\nNo matter what life puts us through,\nMy heart will always choose you.\n\nOur love will shine forever and ever,\nI wish we stay together, always and forever.",
+    "wish": "Heyy venna!\nAge 20, still I can't believe it 😅!\nDon't overthink things or people that aren't even worth worrying about. Just let them go ❤️✨\nAnd finally, learn to cross the road quickly, girl 😂",
+    "gift3Note": "I’m Nobita, always teasing you for fun,\nYou’re my Doraemon, my favorite one. 💙\nUs together? Not the left video… definitely the right one! 😂❤️",
+    "letter": "My Dear Mental❤️\n\nYou're a special friend, one of a kind,\nA beautiful soul, with a beautiful mind.\n\nYour smile can brighten up the day,\nAnd chase all my worries away.\n\nYour little talks can make me smile,\nAnd make every moment feel worthwhile.\n\nMay your dreams reach the sky,\nAnd may happiness always stay by your side.\n\nKeep shining bright like a star,\nNever forget how special you are.\n\nThank you for every laugh, every honest talk, and every memory that made life brighter. Turning 20 is such a wonderful milestone, and I hope this year brings you endless smiles, peace, and everything you dream of.",
+    "finalQuestion": "Do you like this gift?",
+    "soundEnabled": true,
+    "photos": [null, null, null, null, null, null],
+    "videos": [null, null]
+  }
+  </script>
+
+  <!-- Background Layers -->
+  <canvas id="starfieldCanvas"></canvas>
+  <div class="ambient-orb orb-purple"></div>
+  <div class="ambient-orb orb-magenta"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Top Header -->
+  <header class="floating-header">
+    <div class="header-container">
+      <button id="backBtn" class="pill-btn btn-back hidden-scene1" type="button">← Back</button>
+      <div class="header-right-cluster">
+        <button id="soundToggleBtn" class="pill-btn btn-sound" type="button" title="Toggle Sound">🔊</button>
+       <button id="customizeBtn" class="pill-btn btn-customize" type="button">⚙ Customize</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main class="main-stage">
+    <!-- Scene 1: Bow, Arrow & Heart Transition -->
+    <section id="scene1" class="scene active">
+      <div class="bow-canvas-frame">
+        <canvas id="bowArrowCanvas" width="780" height="410"></canvas>
+      </div>
+    </section>
+
+    <!-- Scene 2: Birthday Card & Main Photo -->
+    <section id="scene2" class="scene">
+      <div class="birthday-card-box">
+        <h1 id="birthdayMainHeading" class="birthday-main-heading" contenteditable="true">
+          Happy 20th birthday my dear best friend sathana
+        </h1>
+
+        <div class="hero-frame-card">
+          <div id="heroPhotoSurface" class="hero-photo-surface" title="Click to upload main photo">
+            <img id="heroPhotoImg" alt="Sathana Birthday Photo" />
+            <div id="heroPhotoPlaceholder">
+              <div class="plus-ring">+</div>
+              <div style="font-size: 13px; font-weight: 700;">Add Photo</div>
+            </div>
+          </div>
+          <p id="shiningBadge" class="shining-badge" contenteditable="true">20 &amp; Shining ✨</p>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <button id="toGiftsBtn" class="primary-cta" type="button">Open Your Gifts 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Three Gift Boxes -->
+    <section id="scene3" class="scene">
+      <div class="gifts-stage">
+        <h2 class="gifts-title">Three Little Surprises</h2>
+        <p class="gifts-subtitle">Tap each box to reveal poems, memories, and videos</p>
+
+        <div class="gifts-grid">
+          <button id="giftBox1" class="gift-box-card" type="button">
+            <div class="gift-emblem">🎁</div>
+            <span class="gift-box-label">Gift 1 • Poem &amp; Secret</span>
+          </button>
+
+          <button id="giftBox2" class="gift-box-card" type="button">
+            <div class="gift-emblem">📸</div>
+            <span class="gift-box-label">Gift 2 • Photo Memories</span>
+          </button>
+
+          <button id="giftBox3" class="gift-box-card" type="button">
+            <div class="gift-emblem">🎬</div>
+            <span class="gift-box-label">Gift 3 • Video &amp; Hug</span>
+          </button>
+        </div>
+
+        <button id="toScratchLetterBtn" class="primary-cta" type="button">Continue to Scratch &amp; Letter ✨</button>
+      </div>
+    </section>
+
+    <!-- Scene 4: Scratch Portrait & Birthday Letter -->
+    <section id="scene4" class="scene">
+      <div class="scratch-scene-card">
+        <div class="scratch-two-col">
+          <div class="scratch-left-box">
+            <div class="scratch-bar-top">
+              <span>Scratch to Reveal</span>
+              <span id="scratchPercentText">0%</span>
+            </div>
+
+            <div class="scratch-portrait-wrap">
+              <img id="scratchPhotoImg" alt="Hidden Portrait" />
+              <div id="scratchFallbackView" class="portrait-fallback-view">
+                <div class="plus-ring">+</div>
+                <div style="font-size: 13px; font-weight: 700;">Add Scratch Photo</div>
+              </div>
+              <canvas id="scratchCanvas" width="255" height="340"></canvas>
+            </div>
+
+            <div class="scratch-meter">
+              <div class="scratch-meter-header">
+                <span>Reveal Progress</span>
+                <div class="scratch-helper-actions">
+                  <button id="revealScratchBtn" class="scratch-helper-btn" type="button">Reveal</button>
+                  <button id="resetScratchBtn" class="scratch-helper-btn" type="button">Reset</button>
+                </div>
+              </div>
+              <div class="scratch-track">
+                <div id="scratchFillBar" class="scratch-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-paper-card">
+            <h3 class="letter-heading">A Birthday Letter</h3>
+            <p class="letter-lead">Happy 20th Birthday! 🎉</p>
+            <textarea id="letterEditor" class="letter-inline-editor" rows="11" readonly></textarea>
+            <p class="letter-signoff">With all my best wishes ❤️✨</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 22px;">
+          <button id="toFinalQuestionBtn" class="primary-cta" type="button">One Last Question 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Final Question & Celebration -->
+    <section id="scene5" class="scene">
+      <div class="final-scene-wrap">
+        <div id="finalQuestionBox" class="question-box">
+          <h2 id="finalQuestionHeading" class="question-heading">Do you like this gift?</h2>
+          <p class="question-sub">Be honest with me 😉</p>
+
+          <div id="choiceArena" class="choice-arena">
+            <button id="yesBtn" class="btn-yes" type="button">Yes! 💖</button>
+            <button id="noBtn" class="btn-no-dodge" type="button">No 😅</button>
+          </div>
+        </div>
+
+        <div id="celebrationBox" class="celebration-box">
+          <div class="mascot-bounce" style="font-size: 56px;">🎉💖✨</div>
+          <h2 class="celebration-heading">Yay! Happy 20th Birthday!</h2>
+          <button id="replayAllBtn" class="primary-cta" type="button">Replay Experience</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gift 1 Modal: Photo, Poem & Password-Protected Secret Letter -->
+  <div id="gift1Modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Surprise 01</div>
+          <h3 class="modal-heading">Poem &amp; Secret Heart</h3>
+        </div>
+        <button class="modal-close-btn" data-close-modal="gift1Modal" type="button">✕</button>
+      </div>
+
+      <div id="gift1MainView" class="gift1-two-col">
+        <div class="gift1-left-col">
+          <div id="gift1PhotoSlot" class="slot-box gift1-photo-slot">
+           <img id="gift1PhotoImg" alt="Gift 1 Photo" />
+            <button id="gift1ReuploadBtn" class="slot-reupload-btn" type="button">Change</button>
+            <div id="gift1PhotoPlaceholder">
+              <div class="plus-ring">+</div>
+              <div style="font-size: 12px; font-weight: 700;">Photo 2</div>
+            </div>
+          </div>
+          <div class="single-heart-wrap">
+            <button id="secretHeartBtn" class="secret-heart-btn" type="button" title="Open Secret Letter">💗</button>
+          </div>
+        </div>
+
+        <div class="single-poem-page">
+          <div class="single-poem-header">
+            <h4 class="single-poem-title">For You</h4>
+            <span>My Secret Letter ❤️</span>
+          </div>
+          <div id="poemEditable" class="inline-cream-editable"></div>
+        </div>
+      </div>
+
+      <div id="gift1PasswordView" class="secret-password-card" style="display: none;">
+        <div style="font-size: 34px;">🔐</div>
+        <h4 class="secret-password-title">Unlock Secret Letter</h4>
+        <p class="secret-password-sub">Enter the secret passcode to read the hidden note</p>
+        <form id="secretPasswordForm" class="secret-password-form">
+          <input id="secretPasswordInput" class="secret-password-input" type="password" placeholder="Enter passcode..." required />
+          <button class="primary-cta" type="submit">Unlock</button>
+        </form>
+        <div id="secretPasswordError" class="secret-password-error"></div>
+        <div style="margin-top: 12px;">
+          <button id="cancelPasswordBtn" class="secret-letter-back-btn" type="button">← Back to Poem</button>
+        </div>
+      </div>
+
+      <div id="gift1SecretLetterView" class="secret-letter-overlay" style="display: none;">
+        <div class="secret-letter-top">
+          <h4 class="secret-letter-heading">Secret Letter</h4>
+          <button id="backFromSecretLetterBtn" class="secret-letter-back-btn" type="button">← Back to Poem</button>
+        </div>
+        <div id="secretLetterEditable" class="inline-cream-editable secret-letter-body"></div>
+        <div class="secret-letter-footer-note">
+          <span>Editable secret note</span>
+          <span id="secretSaveIndicator">Saved automatically</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size: 12px; color: #e9d5ff;"></span>
+        <button class="primary-cta" data-close-modal="gift1Modal" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gift 2 Modal: 3 Photo/Video Memory Slots & Birthday Wish -->
+  <div id="gift2Modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Surprise 02</div>
+          <h3 class="modal-heading">Favorite Memories &amp; Wish</h3>
+        </div>
+        <button class="modal-close-btn" data-close-modal="gift2Modal" type="button">✕</button>
+      </div>
+
+      <div class="gift2-grid">
+        <div id="slot3Box" class="slot-box">
+          <img id="slot3Img" alt="Memory Slot 3" />
+          <button id="slot3ReuploadBtn" class="slot-reupload-btn" type="button">Change</button>
+          <div id="slot3Placeholder">
+            <div class="plus-ring">+</div>
+            <div style="font-size: 12px; font-weight: 700;">Photo 3</div>
+          </div>
+        </div>
+
+        <div id="slot4Box" class="slot-box">
+          <img id="slot4Img" alt="Memory Slot 4" />
+          <button id="slot4ReuploadBtn" class="slot-reupload-btn" type="button">Change</button>
+          <div id="slot4Placeholder">
+            <div class="plus-ring">+</div>
+            <div style="font-size: 12px; font-weight: 700;">Photo 4</div>
+          </div>
+        </div>
+
+        <div id="slot5Box" class="slot-box">
+          <img id="slot5Img" alt="Memory Slot 5" />
+          <video id="slot5Video" controls playsinline></video>
+          <button id="slot5ReuploadBtn" class="slot-reupload-btn" type="button">Change</button>
+          <div id="slot5Placeholder">
+            <div class="plus-ring">+</div>
+            <div style="font-size: 12px; font-weight: 700;">Photo 5 / Video 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wish-editor-box">
+        <label for="wishTextarea" class="input-label">20th Birthday Wish</label>
+        <textarea id="wishTextarea" class="wish-textarea" rows="4" readonly></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size: 12px; color: #e9d5ff;">Click any slot to add a photo or video.</span>
+        <button class="primary-cta" data-close-modal="gift2Modal" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gift 3 Modal: Animated Hug, Video Slot & Verse -->
+  
+
+<!-- Gift 3 Modal: Photo, Video & Poem -->
+<div id="gift3Modal" class="modal-backdrop" aria-hidden="true">
+  <div class="modal-panel">
+
+    <div class="modal-header">
+      <div>
+        <div class="modal-kicker">Surprise 03</div>
+        <h3 class="modal-heading">Doraemon &amp; Nobita Hug + Video</h3>
+      </div>
+      <button class="modal-close-btn"
+              data-close-modal="gift3Modal"
+              type="button">✕</button>
+    </div>
+
+    <div class="gift3-split">
+
+      <div class="gift3-photo-card">
+        <img src="media/doremon photo.jpeg"
+             alt="Doraemon and Nobita"
+             class="gift3-hug-photo">
+      </div>
+
+      <div class="gift3-video-card" id="gift3VideoSlot">
+        <video id="gift3Video" controls playsinline></video>
+        <div id="gift3VideoPlaceholder">Video loading...</div>
+        <button id="gift3ReuploadBtn"
+                class="slot-reupload-btn"
+                type="button">Change Video</button>
+      </div>
+
+    </div>
+
+    <div class="wish-editor-box">
+      <label for="gift3NoteTextarea" class="input-label">
+        Gift 3 Poem / Note ❤️
+      </label>
+      <textarea id="gift3NoteTextarea"
+          class="wish-textarea"
+          rows="4"
+          readonly></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <span style="font-size:12px;color:#e9d5ff;">
+        Doraemon memories 💙
+      </span>
+      <button class="primary-cta"
+              data-close-modal="gift3Modal"
+              type="button">Done</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- Customize Slide-Over Drawer -->
+  <div id="customizeDrawer" class="drawer-backdrop" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <h3 style="margin: 0; font-size: 18px;">Customize Birthday Page</h3>
+        <button id="closeDrawerBtn" class="modal-close-btn" type="button">✕</button>
+      </div>
+
+      <div id="saveStatusBanner" class="save-status-banner">
+        <span>Auto-saved in browser</span>
+        <span id="storageUsageText">Ready</span>
+      </div>
+
+      <div class="sound-row">
+        <span style="font-size: 13px; font-weight: 700;">Sound Effects</span>
+        <button id="drawerSoundBtn" class="pill-btn btn-sound" type="button">🔊 On</button>
+      </div>
+
+      <div class="input-group">
+        <label for="drawerHeadingInput" class="input-label">Birthday Heading</label>
+        <input id="drawerHeadingInput" class="text-control" type="text" />
+      </div>
+
+      <div class="input-group">
+        <label for="drawerBadgeInput" class="input-label">Badge Text</label>
+        <input id="drawerBadgeInput" class="text-control" type="text" />
+      </div>
+
+      <div class="input-group">
+        <label for="drawerPoemInput" class="input-label">Gift 1 Poem</label>
+        <textarea id="drawerPoemInput" class="textarea-control" rows="4"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="drawerSecretPasswordInput" class="input-label">Secret Letter Passcode</label>
+        <input id="drawerSecretPasswordInput" class="text-control" type="text" />
+      </div>
+
+      <div class="input-group">
+        <label for="drawerSecretLetterInput" class="input-label">Secret Letter</label>
+        <textarea id="drawerSecretLetterInput" class="textarea-control" rows="5"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="drawerWishInput" class="input-label">Gift 2 Wish</label>
+        <textarea id="drawerWishInput" class="textarea-control" rows="4" readonly></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="drawerGift3NoteInput" class="input-label">Gift 3 Poem / Note</label>
+        <textarea id="drawerGift3NoteInput" class="textarea-control" rows="4" readonly></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="drawerLetterInput" class="input-label">Main Birthday Letter</label>
+        <textarea id="drawerLetterInput" class="textarea-control" rows="11" readonly></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="drawerQuestionInput" class="input-label">Final Question</label>
+        <input id="drawerQuestionInput" class="text-control" type="text" />
+      </div>
+
+      <div class="input-group">
+        <span class="input-label">Photos (Slots 1–6)</span>
+        <div id="photoTilesGrid" class="media-grid"></div>
+      </div>
+
+      <div class="input-group">
+        <span class="input-label">Videos (Slots 1–2)</span>
+        <div id="videoTilesGrid" class="media-grid"></div>
+      </div>
+
+      <div class="export-actions-grid">
+        <button id="exportStandaloneHtmlBtn" class="export-html-btn" type="button">⬇ Download Standalone HTML</button>
+        <button id="exportJsonBtn" class="secondary-io-btn" type="button">Export JSON</button>
+        <button id="importJsonBtn" class="secondary-io-btn" type="button">Import JSON</button>
+      </div>
+
+      <button id="resetDefaultsBtn" class="reset-btn" type="button">Reset All to Default</button>
+    </div>
+  </div>
+
+  <!-- Hidden File Pickers -->
+  <input id="photoFileInput" type="file" accept="image/*" style="display: none;" />
+  <input id="videoFileInput" type="file" accept="video/*" style="display: none;" />
+  <input id="jsonFileInput" type="file" accept="application/json" style="display: none;" />
+
+  <script src="script.js"></script>
+</body>
+</html>
